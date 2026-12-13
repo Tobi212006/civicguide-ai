@@ -59,3 +59,18 @@ from fastapi.responses import FileResponse
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(Path(__file__).with_name("index.html"))
+
+# Public demonstration records are segregated from citizen submissions.
+import random
+from collections import Counter
+DEMO_STATUSES=["Submitted","Under Review","Verified","Assigned","Work Order Created","In Progress","Inspection Required","Resolved","Closed","Escalated"]
+def demo_records():
+    rng=random.Random(311)
+    cats=sorted(CATEGORIES)
+    return [{"reference":f"DEMO-{i+1:04d}","category":cats[i%len(cats)],"locality":sorted(LOCALITIES)[i%2],"status":rng.choice(DEMO_STATUSES),"latitude":round(19.135+rng.uniform(-.012,.012),5),"longitude":round(72.937+rng.uniform(-.009,.009),5),"department":["Roads","Solid Waste","Water","Drainage","Electrical","Public Works"][i%6],"age_days":rng.randint(0,30)} for i in range(150)]
+@app.get("/demo/records")
+def demo():
+    return {"synthetic":True,"records":demo_records()}
+@app.get("/workspace",include_in_schema=False)
+def workspace():
+    return FileResponse(Path(__file__).with_name("workspace.html"))
