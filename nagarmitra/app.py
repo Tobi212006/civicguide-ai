@@ -53,3 +53,9 @@ def statistics():
     init()
     with closing(connect()) as db:
         return {"total":db.execute("SELECT COUNT(*) FROM complaints").fetchone()[0]}
+
+from pathlib import Path
+from fastapi.responses import FileResponse
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).with_name("index.html"))
