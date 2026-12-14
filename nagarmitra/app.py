@@ -13,6 +13,7 @@ LOCALITIES = {"Kanjurmarg","Bhandup"}
 def connect():
     db = sqlite3.connect(DB, timeout=10)
     db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
     return db
 def init():
     with closing(connect()) as db, db:
@@ -49,8 +50,8 @@ class Complaint(BaseModel):
     description: str = Field(min_length=10,max_length=1000)
     locality: str
     photo: str | None = Field(default=None, max_length=5592408)
-    latitude: float = Field(ge=18.8,le=19.4)
-    longitude: float = Field(ge=72.7,le=73.1)
+    latitude: float = Field(ge=19.10,le=19.18)
+    longitude: float = Field(ge=72.90,le=72.99)
 @app.get("/health")
 def health():
     return {"status":"ok","mode":"local prototype"}
